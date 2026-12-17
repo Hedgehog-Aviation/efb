@@ -1,0 +1,396 @@
+
+:root {
+    --background: #f3f5f8;
+    --surface: #ffffff;
+    --primary: #244e72;
+    --primary-light: #e5eff7;
+    --text: #202d3b;
+    --muted: #778493;
+    --border: #e4e9ef;
+    --success: #26966b;
+    --radius: 16px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.topbar {
+    background: white;
+    padding: 18px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-icon {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-radius: 12px;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+}
+
+.brand h1 {
+    margin: 0;
+    font-size: 21px;
+}
+
+.brand span {
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+.connection {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.status-dot {
+    height: 8px;
+    width: 8px;
+    border-radius: 50%;
+    background: #e2a94c;
+}
+
+.app {
+    max-width: 1050px;
+    margin: auto;
+    padding: 22px;
+}
+
+.aircraft-bar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 16px;
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 16px;
+}
+
+label, .eyebrow {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--muted);
+}
+
+select, input, textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 7px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    outline: none;
+}
+
+select:focus, input:focus, textarea:focus {
+    border-color: var(--primary);
+}
+
+.mode-label, .demo-label {
+    background: var(--primary-light);
+    color: var(--primary);
+    padding: 7px 10px;
+    border-radius: 8px;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.demo-label.warning {
+    background: #fff0d9;
+    color: #95621e;
+}
+
+.navigation {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 12px;
+    margin-bottom: 10px;
+    scrollbar-width: thin;
+}
+
+.nav-button {
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    padding: 11px 15px;
+    border-radius: 10px;
+    white-space: nowrap;
+}
+
+.nav-button.active {
+    background: var(--primary);
+    color: white;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.page-heading, .section-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+h2 {
+    font-size: 27px;
+    margin: 7px 0 20px;
+}
+
+h3 {
+    margin-top: 0;
+}
+
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.stat-card, .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 19px;
+}
+
+.stat-card span {
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.stat-card strong {
+    display: block;
+    font-size: 27px;
+    margin: 12px 0 3px;
+}
+
+.stat-card small {
+    color: var(--muted);
+}
+
+.panel {
+    margin-bottom: 15px;
+}
+
+.panel p {
+    line-height: 1.6;
+}
+
+.eyebrow {
+    margin: 0;
+}
+
+.route {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 22px 0;
+}
+
+.route div strong {
+    display: block;
+    font-size: 32px;
+}
+
+.route div small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.route-arrow {
+    color: var(--primary);
+    font-size: 25px;
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.primary-button, .secondary-button {
+    border: none;
+    border-radius: 10px;
+    padding: 12px 17px;
+    font-weight: 600;
+    margin-top: 12px;
+}
+
+.primary-button {
+    background: var(--primary);
+    color: white;
+}
+
+.secondary-button {
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.quick-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.quick-links button {
+    background: var(--primary-light);
+    color: var(--primary);
+    border: none;
+    padding: 12px;
+    border-radius: 10px;
+}
+
+.input-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.map-placeholder {
+    background: #172e43;
+    color: white;
+    min-height: 260px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-align: center;
+    padding: 20px;
+}
+
+.map-placeholder p {
+    color: #c4d1dd;
+    font-size: 13px;
+}
+
+.map-crosshair {
+    color: #85c7ed;
+    font-size: 36px;
+}
+
+.checklist-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+}
+
+.checklist-item input {
+    width: 19px;
+    height: 19px;
+    margin: 0;
+    accent-color: var(--primary);
+}
+
+.checklist-item.done span {
+    color: var(--muted);
+    text-decoration: line-through;
+}
+
+.setting-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.setting-row input {
+    width: 22px;
+    height: 22px;
+    margin: 0;
+}
+
+footer {
+    text-align: center;
+    padding: 25px 12px;
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 1.2px;
+}
+
+@media (max-width: 650px) {
+    .app {
+        padding: 14px;
+    }
+
+    .stat-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .aircraft-bar {
+        align-items: flex-start;
+    }
+
+    h2 {
+        font-size: 23px;
+    }
+
+    .stat-card {
+        padding: 14px;
+    }
+
+    .navigation {
+        margin-right: -14px;
+        padding-right: 14px;
+    }
+}
+
+@media (min-width: 900px) {
+    .topbar {
+        padding-left: max(5%, calc((100% - 1050px) / 2));
+        padding-right: max(5%, calc((100% - 1050px) / 2));
+    }
+}
