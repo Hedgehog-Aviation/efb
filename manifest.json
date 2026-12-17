@@ -1,0 +1,13 @@
+
+{
+  "name": "AeroPad Flight Companion",
+  "short_name": "AeroPad",
+  "description": "A flight simulator electronic flight bag",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f3f5f8",
+  "theme_color": "#f3f5f8",
+  "icons": []
+}
