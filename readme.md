@@ -1,6 +1,6 @@
 
-# WARNING: This is all AI. Take with a very large grain of salt
-
+# EFB
+# Warning- this is all AI :)
 EFB for msfs
 
 ## Features
