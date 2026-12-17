@@ -1,0 +1,237 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#f4f6f9">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="AeroPad">
+
+    <title>AeroPad | Flight Companion</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <div class="brand-icon">✈</div>
+        <div>
+            <h1>AeroPad</h1>
+            <span>FLIGHT DECK COMPANION</span>
+        </div>
+    </div>
+
+    <div class="connection">
+        <span class="status-dot"></span>
+        <span id="connectionStatus">Standalone</span>
+    </div>
+</header>
+
+<main class="app">
+
+    <section class="aircraft-bar">
+        <div>
+            <label for="aircraftSelect">CURRENT AIRCRAFT</label>
+            <select id="aircraftSelect">
+                <option>Fenix A320</option>
+                <option>FlyByWire A380X</option>
+                <option>Headwind 787</option>
+                <option>Cessna Citation Longitude</option>
+            </select>
+        </div>
+        <div class="mode-label">MSFS 2024</div>
+    </section>
+
+    <nav class="navigation" aria-label="Main navigation">
+        <button class="nav-button active" data-page="overview">Overview</button>
+        <button class="nav-button" data-page="flight">Flight</button>
+        <button class="nav-button" data-page="map">Map</button>
+        <button class="nav-button" data-page="checklist">Checklist</button>
+        <button class="nav-button" data-page="vatsim">VATSIM</button>
+        <button class="nav-button" data-page="performance">Performance</button>
+        <button class="nav-button" data-page="settings">Settings</button>
+    </nav>
+
+    <section id="overview" class="page active">
+        <div class="page-heading">
+            <div>
+                <p class="eyebrow">WELCOME ABOARD</p>
+                <h2>Flight overview</h2>
+            </div>
+            <span class="demo-label">OFFLINE MODE</span>
+        </div>
+
+        <div class="stat-grid">
+            <article class="stat-card">
+                <span>ALTITUDE</span>
+                <strong>---</strong>
+                <small>Feet</small>
+            </article>
+            <article class="stat-card">
+                <span>GROUNDSPEED</span>
+                <strong>---</strong>
+                <small>Knots</small>
+            </article>
+            <article class="stat-card">
+                <span>HEADING</span>
+                <strong>---</strong>
+                <small>Degrees</small>
+            </article>
+            <article class="stat-card">
+                <span>VERTICAL SPEED</span>
+                <strong>---</strong>
+                <small>Feet / minute</small>
+            </article>
+        </div>
+
+        <article class="panel">
+            <p class="eyebrow">FLIGHT PLAN</p>
+            <div class="route">
+                <div>
+                    <strong id="overviewDeparture">EGLL</strong>
+                    <small>DEPARTURE</small>
+                </div>
+                <span class="route-arrow">✈</span>
+                <div>
+                    <strong id="overviewArrival">EHAM</strong>
+                    <small>ARRIVAL</small>
+                </div>
+            </div>
+            <p class="muted">Import a SimBrief flight plan to get started.</p>
+            <button class="primary-button" data-goto="flight">Open flight planning</button>
+        </article>
+
+        <article class="panel">
+            <p class="eyebrow">QUICK ACCESS</p>
+            <div class="quick-links">
+                <button data-goto="checklist">✓ Checklists</button>
+                <button data-goto="vatsim">◉ VATSIM</button>
+                <button data-goto="map">⌖ Traffic map</button>
+            </div>
+        </article>
+    </section>
+
+    <section id="flight" class="page">
+        <p class="eyebrow">FLIGHT MANAGEMENT</p>
+        <h2>Flight planning</h2>
+
+        <article class="panel">
+            <h3>SimBrief</h3>
+            <p class="muted">Import your latest Operational Flight Plan using your numeric SimBrief Pilot ID.</p>
+            <label for="pilotId">SIMBRIEF PILOT ID</label>
+            <input id="pilotId" type="text" inputmode="numeric" placeholder="Enter numeric Pilot ID">
+            <button class="primary-button" id="simbriefButton">Import flight plan</button>
+            <p id="simbriefStatus" class="muted">Not connected</p>
+            <a href="https://dispatch.simbrief.com/" target="_blank" rel="noopener">Open SimBrief ↗</a>
+        </article>
+
+        <article class="panel">
+            <h3>Route</h3>
+            <div class="input-grid">
+                <div>
+                    <label for="departure">DEPARTURE</label>
+                    <input id="departure" maxlength="4" value="EGLL">
+                </div>
+                <div>
+                    <label for="arrival">ARRIVAL</label>
+                    <input id="arrival" maxlength="4" value="EHAM">
+                </div>
+            </div>
+            <button class="secondary-button" id="saveRoute">Save route</button>
+        </article>
+
+        <article class="panel">
+            <h3>Flight notes</h3>
+            <textarea id="flightNotes" rows="5" placeholder="Clearance, ATIS, taxi instructions..."></textarea>
+            <button class="secondary-button" id="saveNotes">Save notes</button>
+        </article>
+    </section>
+
+    <section id="map" class="page">
+        <p class="eyebrow">SITUATIONAL AWARENESS</p>
+        <h2>Traffic map</h2>
+        <article class="panel">
+            <div class="map-placeholder">
+                <span class="map-crosshair">＋</span>
+                <strong>Radar display</strong>
+                <p>Waiting for VATSIM and simulator connections.</p>
+                <span class="demo-label">NOT LIVE</span>
+            </div>
+            <p class="muted">Live traffic, aircraft positions and controller information will be added in a later integration phase.</p>
+        </article>
+    </section>
+
+    <section id="checklist" class="page">
+        <p class="eyebrow">AIRCRAFT PROCEDURES</p>
+        <h2>Checklists</h2>
+
+        <article class="panel">
+            <div class="section-row">
+                <h3 id="checklistTitle">Fenix A320</h3>
+                <span id="checklistProgress" class="demo-label">0 / 8</span>
+            </div>
+            <div id="checklistItems"></div>
+            <button class="secondary-button" id="resetChecklist">Reset checklist</button>
+            <p class="muted">These are personal reminder items, not an approved aircraft checklist. Always follow your add-on's documentation.</p>
+        </article>
+    </section>
+
+    <section id="vatsim" class="page">
+        <p class="eyebrow">ONLINE NETWORK</p>
+        <h2>VATSIM</h2>
+        <article class="panel">
+            <div class="section-row">
+                <h3>Network status</h3>
+                <span class="demo-label">NOT CONNECTED</span>
+            </div>
+            <p class="muted">Live controllers, traffic and ATIS will be loaded from the VATSIM network data feed in a future version.</p>
+        </article>
+        <article class="panel">
+            <h3>Frequency information</h3>
+            <p class="muted">Select an airport to see its available frequencies when the data integration is ready.</p>
+            <input id="frequencyAirport" maxlength="4" placeholder="Airport ICAO">
+        </article>
+    </section>
+
+    <section id="performance" class="page">
+        <p class="eyebrow">AIRCRAFT PERFORMANCE</p>
+        <h2>Performance tools</h2>
+        <article class="panel">
+            <span class="demo-label warning">NOT A CALCULATOR YET</span>
+            <h3>Take-off performance</h3>
+            <p class="muted">Aircraft-specific performance calculations are planned. We will only use verified data and compatible aircraft sources.</p>
+            <h3>Landing performance</h3>
+            <p class="muted">Landing distance and configuration tools will be added after the performance data source is established.</p>
+        </article>
+    </section>
+
+    <section id="settings" class="page">
+        <p class="eyebrow">APPLICATION PREFERENCES</p>
+        <h2>Settings</h2>
+        <article class="panel">
+            <h3>Display</h3>
+            <label class="setting-row">
+                <span>Keep screen awake</span>
+                <input type="checkbox" id="keepAwake">
+            </label>
+            <p class="muted">NoSleep support will be added in the next implementation stage. iPadOS may still suspend Safari in the background.</p>
+        </article>
+        <article class="panel">
+            <h3>About AeroPad</h3>
+            <p class="muted">Version 0.1.0</p>
+            <p class="muted">Independent flight simulation companion for MSFS 2024.</p>
+        </article>
+    </section>
+
+</main>
+
+<footer>
+    AEROPAD · INDEPENDENT FLIGHT SIMULATION COMPANION
+</footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>
